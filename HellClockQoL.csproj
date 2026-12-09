@@ -19,6 +19,12 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="Installer/**;release/**" />
+    <None Remove="Installer/**;release/**" />
+    <EmbeddedResource Remove="Installer/**;release/**" />
+  </ItemGroup>
+
+  <ItemGroup>
     <Reference Include="$(Corlibs)\mscorlib.dll" Private="false" />
     <Reference Include="$(Corlibs)\System.dll" Private="false" />
     <Reference Include="$(Corlibs)\System.Core.dll" Private="false" />

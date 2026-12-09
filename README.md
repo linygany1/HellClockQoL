@@ -18,15 +18,24 @@ BepInEx-мод для Hell Clock — подсказки и удобства бе
 
 ## Установка
 
+**Установщик (проще всего)**
+
+1. Скачайте `HellClockQoL-Setup.exe` со страницы [Releases](../../releases).
+2. Закройте игру и запустите установщик. Он сам найдёт игру через Steam (или укажите папку с `Hell Clock.exe` кнопкой «...»).
+3. Нажмите «Установить» и запустите игру. Первый запуск с BepInEx дольше обычного.
+
+У установщика нет цифровой подписи, поэтому Windows может показать «Windows защитила ваш компьютер» — нажмите «Подробнее» → «Выполнить в любом случае». Тем же установщиком мод обновляется («Переустановить / обновить») и удаляется («Удалить»). Если BepInEx уже стоит, установщик его не трогает и добавляет только мод и corlibs; удаляет BepInEx он только если сам его ставил и других модов нет.
+
+**Вручную (zip)**
+
 1. Скачайте `HellClockQoL-<версия>.zip` со страницы [Releases](../../releases).
 2. Распакуйте **в папку игры** (где лежит `Hell Clock.exe`; в Steam: ПКМ по игре → Управление → Просмотреть локальные файлы), с заменой.
-3. Запустите игру. Первый запуск с BepInEx дольше обычного.
 
-Архив содержит BepInEx 5.4.23.6 и папку `BepInEx\corlibs` — полные библиотеки Mono. Они нужны, потому что игра поставляется с урезанным `mscorlib`, на котором BepInEx не запускается; `doorstop_config.ini` уже настроен на них (`dll_search_path_override = BepInEx\corlibs`).
+Архив и установщик содержат BepInEx 5.4.23.6 и папку `BepInEx\corlibs` — полные библиотеки Mono. Они нужны, потому что игра поставляется с урезанным `mscorlib`, на котором BepInEx не запускается; `doorstop_config.ini` настроен на них (`dll_search_path_override = BepInEx\corlibs`).
 
 Если BepInEx у вас уже стоит — достаточно положить `BepInEx\plugins\HellClockQoL.dll` и `BepInEx\corlibs\`, и прописать строку выше в `doorstop_config.ini`.
 
-**Удаление:** удалите `winhttp.dll`, `doorstop_config.ini`, `.doorstop_version` и папку `BepInEx` из папки игры.
+**Удаление вручную:** удалите `winhttp.dll`, `doorstop_config.ini`, `.doorstop_version` и папку `BepInEx` из папки игры.
 
 ## Настройка
 
@@ -50,6 +59,8 @@ dotnet build -c Release -p:GameDir="C:\Program Files (x86)\Steam\steamapps\commo
 ```
 
 Результат — `bin\Release\HellClockQoL.dll`, его кладут в `BepInEx\plugins`. Проект собирается под net472 против `BepInEx\corlibs` и `Hell Clock_Data\Managed` из папки игры.
+
+Полный релиз (zip-пакет и установщик `Installer/`) собирает `build-release.ps1 -GameDir "<папка игры>"`, результат — в папке `release`.
 
 ## Совместимость
 

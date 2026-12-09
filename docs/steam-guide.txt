@@ -1,0 +1,131 @@
+[h1]Hell Clock QoL — DPS, сундуки, реликвии и рекомендации билда / DPS, chests, relics and build advice[/h1]
+
+[b]Бесплатный мод-оверлей для Hell Clock. Без читов: без спидхака, автолута и правки сохранений. Достижения работают.[/b]
+Скачать: [url=https://github.com/linygany1/HellClockQoL/releases/latest]GitHub — последний релиз[/url]
+Исходники: [url=https://github.com/linygany1/HellClockQoL]github.com/linygany1/HellClockQoL[/url]
+
+[h2]Что умеет мод[/h2]
+[list]
+[*][b]Счётчик DPS[/b] показывает урон по каждому навыку, текущий и средний DPS. F8 показывает и прячет счётчик, F9 сбрасывает его.
+[*][b]Метки сундуков[/b] отмечают неоткрытые сундуки на экране, а если сундук за краем экрана, рисуют стрелку. F7 включает и выключает метки.
+[*][b]Диапазоны роллов реликвий[/b] показывают у каждого модификатора возможный диапазон значений и качество ролла от 0 до 100%.
+[*][b]Оценка DPS[/b] над карточками благословений и подсказками реликвий показывает, на сколько процентов изменится ваш DPS. Учитываются конверсия урона, призванные стражи и узлы вроде Травничества.
+[*][b]Пулы имбью и порчи[/b]: при наведении на валюту появляется список всех модификаторов, которые она может дать. F6 включает постоянный показ.
+[*][b]Рекомендации билда[/b] ставят метки «Билд: приоритет N» и «Изгнать» на благословения, отмечают ключевые реликвии и полезные модификаторы.
+[*][b]Импорт билда с maxroll.gg[/b]: скопируйте ссылку на планировщик и нажмите F10 в игре. Рекомендации перестроятся под этот билд.
+[/list]
+
+[h2]Установка — установщик (проще всего)[/h2]
+[olist]
+[*]Скачайте [b]HellClockQoL-Setup.exe[/b] со страницы релизов на GitHub (ссылка выше).
+[*]Закройте игру и запустите установщик. Он сам найдёт игру через Steam. Если не нашёл, укажите папку с [i]Hell Clock.exe[/i] кнопкой «...».
+[*]Нажмите «Установить» и запустите игру. Первый запуск займёт чуть больше времени.
+[/olist]
+У установщика нет цифровой подписи, поэтому Windows может показать окно «Windows защитила ваш компьютер». Нажмите «Подробнее», затем «Выполнить в любом случае».
+Тем же установщиком мод обновляется (кнопка «Переустановить / обновить») и удаляется (кнопка «Удалить»). Если у вас уже стоит BepInEx с другими модами, установщик его не трогает и добавляет только этот мод.
+
+[h2]Установка — вручную (zip)[/h2]
+[olist]
+[*]Скачайте архив [b]HellClockQoL-<версия>.zip[/b] со страницы релизов.
+[*]Откройте папку игры: в Steam нажмите правой кнопкой по Hell Clock и выберите «Управление» → «Просмотреть локальные файлы».
+[*]Распакуйте архив в эту папку, рядом с [i]Hell Clock.exe[/i], с заменой файлов.
+[/olist]
+В архиве уже есть BepInEx 5.4.23.6 и папка [i]BepInEx\corlibs[/i] с полными библиотеками Mono. Они нужны потому, что игра поставляется с урезанным mscorlib, а на нём BepInEx не запускается. Файл [i]doorstop_config.ini[/i] в архиве уже настроен на эти библиотеки.
+Если BepInEx у вас уже установлен, достаточно трёх шагов:
+[list]
+[*]положить [i]BepInEx\plugins\HellClockQoL.dll[/i];
+[*]положить папку [i]BepInEx\corlibs[/i];
+[*]в [i]doorstop_config.ini[/i] прописать строку [i]dll_search_path_override = BepInEx\corlibs[/i].
+[/list]
+
+[h2]Свой билд с maxroll[/h2]
+[olist]
+[*]Откройте свой билд в планировщике maxroll и скопируйте ссылку вида [i]https://maxroll.gg/hell-clock/planner/xxxxxxxx[/i].
+[*]В игре нажмите [b]F10[/b]. Вверху экрана появится сообщение, удалось ли импортировать билд.
+[/olist]
+Другой способ: впишите ссылку в параметр [i]MaxrollUrl[/i] в файле [i]BepInEx\config\local.hellclock.qol.cfg[/i]. Тогда билд будет импортироваться при каждом запуске игры.
+Из планировщика берутся:
+[list]
+[*]приоритет благословений, в том же порядке, что в планировщике;
+[*]ключевые уникальные реликвии;
+[*]модификаторы, имбью и порча из выбранного в планировщике варианта реликвий.
+[/list]
+Списков «изгнать» и «не брать» в планировщике нет. Их можно дописать вручную в файл [i]BepInEx\config\HellClockQoL.build.txt[/i]. При повторном импорте того же билда они сохранятся. Предыдущий профиль сохраняется в файл [i].bak[/i].
+
+[h2]Настройки и удаление[/h2]
+Все клавиши и функции настраиваются в файле [i]BepInEx\config\local.hellclock.qol.cfg[/i]. Он появляется после первого запуска игры с модом.
+Проще всего удалить мод кнопкой «Удалить» в установщике. Вручную: удалите из папки игры [i]winhttp.dll[/i], [i]doorstop_config.ini[/i], [i].doorstop_version[/i] и папку [i]BepInEx[/i].
+
+[h2]Важно[/h2]
+[list]
+[*]Надписи мода в игре пока только на русском. Сами рекомендации работают при любом языке игры.
+[*]Оценка DPS приблизительная: это расчёт по формуле урона игры, а не замер в бою.
+[*]После крупных обновлений игры мод может временно перестать работать, пока не выйдет новая версия.
+[/list]
+
+[hr][/hr]
+
+[h1]English[/h1]
+
+[b]A free overlay mod for Hell Clock. It doesn't cheat: no speedhack, no auto-loot and no save editing. Achievements keep working.[/b]
+Download: [url=https://github.com/linygany1/HellClockQoL/releases/latest]GitHub, latest release[/url]
+Source code: [url=https://github.com/linygany1/HellClockQoL]github.com/linygany1/HellClockQoL[/url]
+
+[h2]Features[/h2]
+[list]
+[*][b]DPS meter[/b]: shows damage per skill, plus current and average DPS. F8 shows or hides the meter, F9 resets it.
+[*][b]Chest markers[/b]: mark unopened chests on screen and draw an arrow at the screen edge when a chest is off-screen. F7 toggles them.
+[*][b]Relic roll ranges[/b]: show the possible range of every modifier and how good the roll is, from 0 to 100%.
+[*][b]DPS estimates[/b]: shown above blessing cards and relic tooltips. They tell you how much your DPS will change, in percent. Damage conversion, summoned guards and nodes such as Herbalism are taken into account.
+[*][b]Imbue and corruption pools[/b]: hover a currency to see every modifier it can roll. F6 keeps the list always visible.
+[*][b]Build advice[/b]: marks blessings with "Build: priority N" or "Banish", and highlights key relics and useful modifiers.
+[*][b]maxroll.gg import[/b]: copy a planner link and press F10 in game. The advice is rebuilt for that build.
+[/list]
+
+[h2]Installation: setup program (easiest)[/h2]
+[olist]
+[*]Download [b]HellClockQoL-Setup.exe[/b] from the GitHub releases page (link above).
+[*]Close the game and run the setup. It finds the game through Steam. If it doesn't, pick the folder with [i]Hell Clock.exe[/i] using the "..." button.
+[*]Click Install and start the game. The first launch takes a little longer.
+[/olist]
+The setup isn't digitally signed, so Windows may show "Windows protected your PC". Click "More info", then "Run anyway".
+The same setup updates the mod (the Reinstall / update button) and removes it (the Uninstall button). If you already have BepInEx with other mods, the setup leaves it alone and adds only this mod.
+
+[h2]Installation: manual (zip)[/h2]
+[olist]
+[*]Download [b]HellClockQoL-<version>.zip[/b] from the releases page.
+[*]Open the game folder: in Steam, right-click Hell Clock and choose Manage → Browse local files.
+[*]Extract the archive into that folder, next to [i]Hell Clock.exe[/i], and overwrite existing files.
+[/olist]
+The archive already contains BepInEx 5.4.23.6 and a [i]BepInEx\corlibs[/i] folder with the full Mono libraries. These are needed because the game ships a stripped mscorlib that BepInEx can't start on. The [i]doorstop_config.ini[/i] in the archive is already set up to use them.
+If you already have BepInEx, three steps are enough:
+[list]
+[*]copy [i]BepInEx\plugins\HellClockQoL.dll[/i];
+[*]copy the [i]BepInEx\corlibs[/i] folder;
+[*]add the line [i]dll_search_path_override = BepInEx\corlibs[/i] to [i]doorstop_config.ini[/i].
+[/list]
+
+[h2]Your own build from maxroll[/h2]
+[olist]
+[*]Open your build in the maxroll planner and copy the link, which looks like [i]https://maxroll.gg/hell-clock/planner/xxxxxxxx[/i].
+[*]Press [b]F10[/b] in game. A message at the top of the screen says whether the import worked.
+[/olist]
+You can also put the link in [i]MaxrollUrl[/i] in [i]BepInEx\config\local.hellclock.qol.cfg[/i]. The build is then imported every time the game starts.
+The import takes from the planner:
+[list]
+[*]the blessing priority, in the planner's order;
+[*]the key unique relics;
+[*]the modifiers, imbues and corruptions from the relic variant selected in the planner.
+[/list]
+The planner has no banish or avoid lists. You can add them by hand in [i]BepInEx\config\HellClockQoL.build.txt[/i], and they are kept when you re-import the same build. The previous profile is saved to a [i].bak[/i] file.
+
+[h2]Settings and removal[/h2]
+All keys and features are set in [i]BepInEx\config\local.hellclock.qol.cfg[/i]. The file appears after you first start the game with the mod.
+The easiest way to remove the mod is the Uninstall button in the setup. To do it by hand, delete [i]winhttp.dll[/i], [i]doorstop_config.ini[/i], [i].doorstop_version[/i] and the [i]BepInEx[/i] folder from the game folder.
+
+[h2]Notes[/h2]
+[list]
+[*]The mod's in-game text is Russian only for now. The build advice itself works with any game language.
+[*]DPS estimates are approximate: they are calculated from the game's damage formula, not measured in combat.
+[*]A major game update may break the mod until a new version is released.
+[/list]

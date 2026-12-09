@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net472</TargetFramework>
+    <AssemblyName>HellClockQoL-Setup</AssemblyName>
+    <RootNamespace>HellClockQoLSetup</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Version>0.8.0</Version>
+    <Product>Hell Clock QoL Setup</Product>
+    <!-- Package built by build-release.ps1 -->
+    <PackageZip Condition="'$(PackageZip)' == ''">$(MSBuildProjectDirectory)\..\release\package.zip</PackageZip>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.IO.Compression" />
+    <EmbeddedResource Include="$(PackageZip)" LogicalName="package.zip" />
+  </ItemGroup>
+
+</Project>
