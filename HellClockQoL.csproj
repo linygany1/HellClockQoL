@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <NoStdLib>true</NoStdLib>
+    <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
+    <AutomaticallyUseReferenceAssemblyPackages>false</AutomaticallyUseReferenceAssemblyPackages>
+    <AssemblyName>HellClockQoL</AssemblyName>
+    <RootNamespace>HellClockQoL</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <GameDir Condition="'$(GameDir)' == ''">D:\SteamLibrary\steamapps\common\Hell Clock</GameDir>
+    <Managed>$(GameDir)\Hell Clock_Data\Managed</Managed>
+    <Corlibs Condition="'$(Corlibs)' == ''">$(GameDir)\BepInEx\corlibs</Corlibs>
+    <FrameworkPathOverride>$(Corlibs)</FrameworkPathOverride>
+    <BepInExCore Condition="'$(BepInExCore)' == ''">$(GameDir)\BepInEx\core</BepInExCore>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="$(Corlibs)\mscorlib.dll" Private="false" />
+    <Reference Include="$(Corlibs)\System.dll" Private="false" />
+    <Reference Include="$(Corlibs)\System.Core.dll" Private="false" />
+    <Reference Include="$(BepInExCore)\BepInEx.dll" Private="false" />
+    <Reference Include="$(BepInExCore)\0Harmony.dll" Private="false" />
+    <Reference Include="$(Managed)\HellClock.dll" Private="false" />
+    <Reference Include="$(Managed)\K10*.dll" Private="false" />
+    <Reference Include="$(Managed)\UnityEngine*.dll" Private="false" />
+    <Reference Include="$(Managed)\Unity.TextMeshPro.dll" Private="false" />
+    <Reference Include="$(Managed)\AYellowpaper.SerializedCollections.dll" Private="false" />
+    <Reference Include="$(Managed)\Newtonsoft.Json.dll" Private="false" />
+  </ItemGroup>
+
+</Project>
